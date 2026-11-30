@@ -1,0 +1,28 @@
+name: Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag da Release que deve voltar a ser a oficial"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  rollback-production:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - name: Reimplantar a versão da tag (simulado)
+        run: echo "Rollback: reimplantando ${{ inputs.tag }} em production"
+
+      - name: Marcar a Release como Latest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release edit "${{ inputs.tag }}" --latest --repo "${{ github.repository }}"
