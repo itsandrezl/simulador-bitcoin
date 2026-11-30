@@ -20,7 +20,7 @@ jobs:
           ref: ${{ inputs.tag }}
 
       - name: Reimplantar a versão da tag (simulado)
-        run: echo "Rollback: reimplantando ${{ inputs.tag }} em production"
+        run: echo "Rollback - reimplantando ${{ inputs.tag }} em production"
 
       - name: Marcar a Release como Latest
         env:
